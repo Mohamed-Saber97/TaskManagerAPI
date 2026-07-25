@@ -1,6 +1,7 @@
 const express = require('express');
 const tasksRoutes = require('./routes/tasks');
 const connectDB  =require('./DB/connect');
+const notFound = require('./middleware/not-found');
 const app = express();
 require('dotenv').config()
 app.use(express.static('./public'))
@@ -8,7 +9,7 @@ app.use(express.json());
 //routes
 
 app.use('/api/v1/tasks', tasksRoutes);
-
+app.use(notFound);
 const PORT = process.env.PORT || 3000;
 
 const start = async ()=> {
